@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { loadItems } from './api';
+import { loadItems, addItem, updateItem, deleteItem } from './api';
 import { Routes, Route } from 'react-router';
 
 import Header from './components/Header.jsx';
@@ -45,24 +45,49 @@ export default function App() {
         getItems();
     }, []);
 
-    useEffect(() => {
-        localStorage.setItem(
-            'favoriteFilmIds',
-            JSON.stringify(favoriteIds)
+   
+    async function handleToggleFavorite(itemId) {
+    const film = items.find(item => item.id === itemId);
+
+    if (!film) return;
+
+    try {
+        const updatedFilm = await updateItem(itemId, {
+            favorite: !film.favorite
+        });
+
+        setItems(currentItems =>
+            currentItems.map(item =>
+                item.id === itemId ? updatedFilm : item
+            )
         );
-    }, [favoriteIds]);
-
-    function handleToggleFavorite(itemId) {
-        const updated = favoriteIds.includes(itemId)
-            ? favoriteIds.filter(id => id !== itemId)
-            : [...favoriteIds, itemId];
-
-        setFavoriteIds(updated);
+    } catch (error) {
+        console.error('Error updating favorite:', error);
     }
+}
 
-    function handleAddItem(newItem) {
-        setItems(currentItems => [...currentItems, newItem]);
+
+    async function handleAddItem(newItem) {
+    try {
+        const savedItem = await addItem(newItem);
+
+        setItems(currentItems => [...currentItems, savedItem]);
+    } catch (error) {
+        console.error('Error adding film:', error);
     }
+}
+
+async function handleDeleteItem(itemId) {
+    try {
+        await deleteItem(itemId);
+
+        setItems(currentItems =>
+            currentItems.filter(item => item.id !== itemId)
+        );
+    } catch (error) {
+        console.error('Error deleting film:', error);
+    }
+}
 
     const filteredItems =
         selectedCategory === 'All'
@@ -90,6 +115,7 @@ export default function App() {
                             items={filteredItems}
                             favoriteIds={favoriteIds}
                             onToggleFavorite={handleToggleFavorite}
+                            onDelete={handleDeleteItem}
                             selectedCategory={selectedCategory}
                             setSelectedCategory={setSelectedCategory}
                         />

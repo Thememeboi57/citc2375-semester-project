@@ -1,14 +1,15 @@
 export default function ItemCard({
     item,
-    isFavorite,
-    onToggleFavorite
+    onToggleFavorite,
+    onDelete
 }) {
     return (
         <article className="item-card">
-            {item.image && (
+            {item.image_url && (
                 <img
-                    src={item.image}
+                    src={item.image_url}
                     alt={`Poster for ${item.title}`}
+                    className="film-poster"
                 />
             )}
 
@@ -28,13 +29,12 @@ export default function ItemCard({
                 <strong>Release Year:</strong> {item.year}
             </p>
             
-            <button
-            type="button"
-            aria-pressed={isFavorite}
-            onClick={() => onToggleFavorite(item.id)}
-            >
-                {isFavorite ? "Unfavorite" : "Favorite"}
-            </button>
+           <button onClick={() => onToggleFavorite(item.id)}>
+    {item.favorite ? 'Remove Favorite' : 'Add to Favorites'}
+</button>
+            <button onClick={() => onDelete(item.id)}>
+    Delete
+</button>
         </article>
     )
 }

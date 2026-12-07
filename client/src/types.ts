@@ -6,4 +6,5 @@ export interface ProjectItem {
     rating: number;
     favorite: boolean;
     year: number;
+    image_url: string;
 }

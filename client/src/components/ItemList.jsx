@@ -1,8 +1,8 @@
 import ItemCard from "./ItemCard.jsx";
 export default function ItemList({
     items,
-    favoriteIds,
-    onToggleFavorite
+    onToggleFavorite,
+    onDelete
 }) {
     if (items.length === 0) {
         return (
@@ -15,11 +15,11 @@ export default function ItemList({
             {items.map(function(item) {
                 return (
                     <ItemCard
-                        key={item.id}
-                        item={item}
-                        isFavorite={favoriteIds.includes(item.id)}
-                        onToggleFavorite={onToggleFavorite}
-                    />
+    key={item.id}
+    item={item}
+    onToggleFavorite={onToggleFavorite}
+    onDelete={onDelete}
+/>
                 );
             })}
         </section>

@@ -1,8 +1,8 @@
 import ItemList from '../components/ItemList.jsx';
 export default function Home({
     items,
-    favoriteIds,
     onToggleFavorite,
+    onDelete,
     selectedCategory,
     setSelectedCategory,
 }) {
@@ -23,7 +23,9 @@ export default function Home({
                     }
                 >
                     <option value="All">All</option>
-                    <option value="Action">Action</option>
+                    <option value="Anime">Anime</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Psychological">Psychological</option>
                     <option value="Comedy">Comedy</option>
                     <option value="Drama">Drama</option>
                     <option value="Science Fiction">Science Fiction</option>
@@ -32,8 +34,8 @@ export default function Home({
 
             <ItemList
                 items={items}
-                favoriteIds={favoriteIds}
                 onToggleFavorite={onToggleFavorite}
+                onDelete={onDelete}
             />
         </main>
     );
