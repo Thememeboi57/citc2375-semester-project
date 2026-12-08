@@ -7,7 +7,8 @@ export const items = [
         rating: 5,
         favorite: true,
         year: 1997,
-        image: "/Images/4baae37254f5a05d87493adb95b3e0f0_9078f11c-5cce-4976-bb78-4a4efffbe325_1024x1024.jpg"
+        image: "/Images/4baae37254f5a05d87493adb95b3e0f0_9078f11c-5cce-4976-bb78-4a4efffbe325_1024x1024.jpg",
+        review_url: "https://boxd.it/9hdDL7"
     },
     {
         id: 2,
@@ -17,7 +18,8 @@ export const items = [
         rating: 5,
         favorite: true,
         year: 1997,
-        image: "/Images/i-upscaled-these-2-end-of-evangelion-posters-because-i-v0-bo3izf3p3vy71.png"
+        image: "/Images/i-upscaled-these-2-end-of-evangelion-posters-because-i-v0-bo3izf3p3vy71.png",
+        review_url: "https://boxd.it/dKk8dP"
     },
     {
         id: 3,
@@ -27,7 +29,8 @@ export const items = [
         rating: 5,
         favorite: true,
         year: 2001,
-        image: "/Images/piCgPd6sP9gwB0rV5dWQPmbGg0b.png"
+        image: "/Images/piCgPd6sP9gwB0rV5dWQPmbGg0b.png",
+        review_url: "https://boxd.it/b88yuv"
     },
     {
         id: 4,
@@ -37,7 +40,8 @@ export const items = [
         rating: 4,
         favorite: false,
         year: 2013,
-        image: "/Images/hqRb1wyIVsaMukZElPBUXoJPqrR.jpg"
+        image: "/Images/hqRb1wyIVsaMukZElPBUXoJPqrR.jpg",
+        review_url: "https://myanimelist.net/reviews.php?id=620715"
     },
     {
         id: 5,
@@ -47,7 +51,8 @@ export const items = [
         rating: 4,
         favorite: false,
         year: 2026,
-        image: "/Images/2e806u15YFcrvTIa2CjqAUpR18x.jpg"
+        image: "/Images/2e806u15YFcrvTIa2CjqAUpR18x.jpg",
+        review_url: "https://boxd.it/eYwZgb"
     },
     {
         id: 6,
@@ -57,6 +62,7 @@ export const items = [
         rating: 5,
         favorite: true,
         year: 1997,
-        image: "/Images/bIr4c3xeHZrDrjGIC3ndyKI3rFJ.png"
+        image: "/Images/bIr4c3xeHZrDrjGIC3ndyKI3rFJ.png",
+        review_url: "https://boxd.it/7qc5tB"
     }
 ];

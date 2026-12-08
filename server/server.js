@@ -44,7 +44,8 @@ if (filmCount === 0) {
             rating: 5,
             favorite: true,
             year: 1997,
-            image_url: 'https://image.tmdb.org/t/p/original/pdtzEreKvKAlqa2YEBaGwiA45V8.jpg'
+            image_url: 'https://image.tmdb.org/t/p/original/pdtzEreKvKAlqa2YEBaGwiA45V8.jpg',
+            review_url: 'https://boxd.it/9hdDL7'
         },
         {
             title: 'The End of Evangelion',
@@ -53,7 +54,8 @@ if (filmCount === 0) {
             rating: 5,
             favorite: true,
             year: 1997,
-            image_url: 'https://image.tmdb.org/t/p/original/6Gp2IvHHfywid87zKQV7SNXSKpf.jpg'
+            image_url: 'https://image.tmdb.org/t/p/original/6Gp2IvHHfywid87zKQV7SNXSKpf.jpg',
+            review_url: 'https://boxd.it/dKk8dP'
         },
         {
             title: 'Spirited Away',
@@ -62,7 +64,8 @@ if (filmCount === 0) {
             rating: 5,
             favorite: true,
             year: 2001,
-            image_url: 'https://image.tmdb.org/t/p/original/jUo8cNmU400WtZiJss45HNXlQ2e.jpg'
+            image_url: 'https://image.tmdb.org/t/p/original/jUo8cNmU400WtZiJss45HNXlQ2e.jpg',
+            review_url: 'https://boxd.it/b88yuv'
         },
         {
             title: 'Attack on Titan',
@@ -71,7 +74,8 @@ if (filmCount === 0) {
             rating: 4,
             favorite: false,
             year: 2013,
-            image_url: 'https://image.tmdb.org/t/p/original/qHNhYyhkGLHEJtOg3QxpHPWdlde.jpg'
+            image_url: 'https://image.tmdb.org/t/p/original/qHNhYyhkGLHEJtOg3QxpHPWdlde.jpg',
+            review_url: 'https://myanimelist.net/reviews.php?id=620715'
         },
         {
             title: 'Backrooms',
@@ -80,7 +84,8 @@ if (filmCount === 0) {
             rating: 4,
             favorite: false,
             year: 2026,
-            image_url: 'https://image.tmdb.org/t/p/original/bMqwE71zfqKFUkgfPowtNDIIkMG.jpg'
+            image_url: 'https://image.tmdb.org/t/p/original/bMqwE71zfqKFUkgfPowtNDIIkMG.jpg',
+            review_url: 'https://boxd.it/eYwZgb'
         },
         {
             title: 'Perfect Blue',
@@ -89,15 +94,16 @@ if (filmCount === 0) {
             rating: 5,
             favorite: true,
             year: 1997,
-            image_url: 'https://image.tmdb.org/t/p/original/6ZVR349WpEYKkOcQ0uWkVrPEEO2.jpg'
+            image_url: 'https://image.tmdb.org/t/p/original/6ZVR349WpEYKkOcQ0uWkVrPEEO2.jpg',
+            review_url: 'https://boxd.it/7qc5tB'
         }
     ];
 
     const insertFilm = db.prepare(`
         INSERT INTO films
-        (title, category, description, rating, favorite, year, image_url)
+        (title, category, description, rating, favorite, year, image_url, review_url)
         VALUES
-        (@title, @category, @description, @rating, @favorite, @year, @image_url)
+        (@title, @category, @description, @rating, @favorite, @year, @image_url, @review_url)
     `);
 
     const insertMany = db.transaction((films) => {
@@ -155,7 +161,8 @@ app.post('/api/films', (req, res) => {
         rating = 0,
         favorite = false,
         year = null,
-        image_url = ''
+        image_url = '',
+        review_url = ''
     } = req.body;
 
     if (!title || !category) {
@@ -166,8 +173,8 @@ app.post('/api/films', (req, res) => {
 
     const result = db.prepare(`
         INSERT INTO films
-        (title, category, description, rating, favorite, year, image_url)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        (title, category, description, rating, favorite, year, image_url, review_url)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
         title,
         category,
@@ -175,7 +182,8 @@ app.post('/api/films', (req, res) => {
         rating,
         favorite ? 1 : 0,
         year,
-        image_url
+        image_url,
+        review_url
     );
 
     const newFilm = db.prepare(
@@ -206,7 +214,8 @@ app.put('/api/films/:id', (req, res) => {
         'rating',
         'favorite',
         'year',
-        'image_url'
+        'image_url',
+        'review_url'
     ];
 
     const updates = {};

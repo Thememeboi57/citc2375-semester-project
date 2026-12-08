@@ -7,4 +7,5 @@ export interface ProjectItem {
     favorite: boolean;
     year: number;
     image_url: string;
+    review_url: string;
 }

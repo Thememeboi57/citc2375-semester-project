@@ -28,6 +28,12 @@ export default function ItemCard({
             <p>
                 <strong>Release Year:</strong> {item.year}
             </p>
+
+            {item.review_url && (
+                <p>
+                    <strong>Review:</strong> <a href={item.review_url} target="_blank" rel="noopener noreferrer">Read Review</a>
+                </p>
+            )}
             
            <button onClick={() => onToggleFavorite(item.id)}>
     {item.favorite ? 'Remove Favorite' : 'Add to Favorites'}
