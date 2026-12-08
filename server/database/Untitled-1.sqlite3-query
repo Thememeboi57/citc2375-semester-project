@@ -1,0 +1,32 @@
+-- database: ./films.db
+
+-- Use the ▷ button in the top right corner to run the entire file.
+
+SELECT * FROM films;
+
+UPDATE films
+SET review_url = 'https://boxd.it/7qc5tB'
+WHERE title = 'Perfect Blue';
+
+UPDATE films
+SET review_url = 'https://boxd.it/eYwZgb'
+WHERE title = 'Backrooms';
+
+UPDATE films
+SET review_url = 'https://myanimelist.net/reviews.php?id=620715'
+WHERE title = 'Attack on Titan';
+
+UPDATE films
+SET review_url = 'https://boxd.it/b88yuv'
+WHERE title = 'Spirited Away';
+
+UPDATE films
+SET review_url = 'https://boxd.it/dKk8dP'
+WHERE title = 'The End of Evangelion';
+
+UPDATE films
+SET review_url = 'https://boxd.it/9hdDL7'
+WHERE title = 'Princess Mononoke';
+
+SELECT title, review_url
+FROM films;
