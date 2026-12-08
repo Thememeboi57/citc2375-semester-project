@@ -9,8 +9,9 @@ export default function AddItem({ onAddItem }) {
     const [rating, setRating] = useState('');
     const [image, setImage] = useState('');
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
+        try {
 
         const newItem = {
             title: title,
@@ -22,7 +23,7 @@ export default function AddItem({ onAddItem }) {
             favorite: false,
         };
 
-        onAddItem(newItem);
+        await onAddItem(newItem);
 
         setTitle('');
         setCategory('');
@@ -32,6 +33,10 @@ export default function AddItem({ onAddItem }) {
         setImage('');
 
         alert('Film added successfully!');
+    } catch (error) {
+        console.error(error);
+        alert('Failed to add film. Please try again.');
+        }
     }
 
     return (

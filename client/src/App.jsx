@@ -70,10 +70,11 @@ export default function App() {
     async function handleAddItem(newItem) {
     try {
         const savedItem = await addItem(newItem);
-
         setItems(currentItems => [...currentItems, savedItem]);
+        return savedItem;
     } catch (error) {
         console.error('Error adding film:', error);
+        throw error;
     }
 }
 
