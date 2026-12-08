@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { loadItems, addItem, updateItem, deleteItem } from './api';
 import { Routes, Route } from 'react-router';
-import {addItem} from './api';
 
 import Header from './components/Header.jsx';
 
