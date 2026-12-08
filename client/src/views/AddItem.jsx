@@ -1,4 +1,6 @@
+
 import { useState } from 'react';
+
 export default function AddItem({ onAddItem }) {
     const [title, setTitle] = useState('');
     const [category, setCategory] = useState('');
@@ -6,38 +8,38 @@ export default function AddItem({ onAddItem }) {
     const [releaseYear, setReleaseYear] = useState('');
     const [rating, setRating] = useState('');
     const [image, setImage] = useState('');
-    
 
     function handleSubmit(event) {
         event.preventDefault();
-        
+
         const newItem = {
-            id: Date.now(),
             title: title,
             category: category,
             description: description,
-            releaseYear: releaseYear,
-            rating: rating,
-            image: image,
+            year: Number(releaseYear),
+            rating: Number(rating),
+            image_url: image,
             favorite: false,
         };
 
         onAddItem(newItem);
+
         setTitle('');
         setCategory('');
         setDescription('');
         setReleaseYear('');
         setRating('');
         setImage('');
-        
+
         alert('Film added successfully!');
     }
 
     return (
         <main>
             <h1>Add Film</h1>
-            
+
             <p>Use this form to add a new film review to my collection.</p>
+
             <form onSubmit={handleSubmit}>
                 <label htmlFor="title">Title</label>
                 <input
@@ -92,13 +94,13 @@ export default function AddItem({ onAddItem }) {
                     required
                 />
 
-                <label htmlFor="image">Image URL:</label>
+                <label htmlFor="image">Poster Image URL</label>
                 <input
                     id="image"
                     type="url"
                     value={image}
                     onChange={event => setImage(event.target.value)}
-                    required
+                    placeholder="Enter poster image URL"
                 />
 
                 <button type="submit">Add Film</button>

@@ -1,6 +1,6 @@
 import type { ProjectItem } from './types';
 
-const API_URL = 'http://localhost:3000/api/films';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api/films';
 
 export async function loadItems(): Promise<ProjectItem[]> {
   const response = await fetch(API_URL);

@@ -1,87 +1,142 @@
 const express = require('express');
 const cors = require('cors');
+const Database = require('better-sqlite3');
+const path = require('path');
+const fs = require('fs');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
 
-let films = [
-     {
-        id: 1,
-        title: "Princess Mononoke",
-        category: "Anime",
-        description: "A young warrior becomes caught in a conflict between humans and the forest.",
-        rating: 5,
-        favorite: true,
-        year: 1997,
-        image_url: "https://image.tmdb.org/t/p/original/pdtzEreKvKAlqa2YEBaGwiA45V8.jpg"
-    },
-    {
-        id: 2,
-        title: "The End of Evangelion",
-        category: "Anime",
-        description: "A psychological science-fiction film that continues the story of Neon Genesis Evangelion.",
-        rating: 5,
-        favorite: true,
-        year: 1997,
-        image_url: "https://image.tmdb.org/t/p/original/6Gp2IvHHfywid87zKQV7SNXSKpf.jpg"
-    },
-    {
-        id: 3,
-        title: "Spirited Away",
-        category: "Anime",
-        description: "A young girl enters a mysterious spirit world and tries to save her parents.",
-        rating: 5,
-        favorite: true,
-        year: 2001,
-        image_url: "https://image.tmdb.org/t/p/original/jUo8cNmU400WtZiJss45HNXlQ2e.jpg"
-    },
-    {
-        id: 4,
-        title: "Attack on Titan",
-        category: "Anime",
-        description: "Humanity fights for survival against giant Titans that threaten their existence.",
-        rating: 4,
-        favorite: false,
-        year: 2013,
-        image_url: "https://image.tmdb.org/t/p/original/qHNhYyhkGLHEJtOg3QxpHPWdlde.jpg"
-    },
-    {
-        id: 5,
-        title: "Backrooms",
-        category: "Horror",
-        description: "A strange doorway appears in the basement of a furniture showroom.",
-        rating: 4,
-        favorite: false,
-        year: 2026,
-        image_url: "https://image.tmdb.org/t/p/original/bMqwE71zfqKFUkgfPowtNDIIkMG.jpg"
-    },
-    {
-        id: 6,
-        title: "Perfect Blue",
-        category: "Psychological",
-        description: "A former pop idol struggles to distinguish reality from illusion.",
-        rating: 5,
-        favorite: true,
-        year: 1997,
-        image_url: "https://image.tmdb.org/t/p/original/6ZVR349WpEYKkOcQ0uWkVrPEEO2.jpg"
-    }
-];
+const databasePath = process.env.DATABASE_PATH ||
+    path.join(__dirname, 'database', 'films.db');
 
-app.get('/', (req, res) => {
-    res.send('Welcome to the Film API!');
-});
+fs.mkdirSync(path.dirname(databasePath), { recursive: true });
 
+const db = new Database(databasePath);
+
+// Create the films table
+db.exec(`
+    CREATE TABLE IF NOT EXISTS films (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        description TEXT,
+        rating INTEGER,
+        favorite INTEGER DEFAULT 0,
+        year INTEGER,
+        image_url TEXT
+    )
+`);
+
+// Add the original six films if the table is empty
+const filmCount = db.prepare(
+    'SELECT COUNT(*) AS count FROM films'
+).get().count;
+
+if (filmCount === 0) {
+    const starterFilms = [
+        {
+            title: 'Princess Mononoke',
+            category: 'Animation',
+            description: 'Ashitaka, a prince of the disappearing Emishi people, is cursed by a demonized boar god and must journey to the west to find a cure. Along the way, he encounters San, a young human woman fighting to protect the forest, and Lady Eboshi, who is trying to destroy it. Ashitaka must find a way to bring balance to this conflict.',
+            rating: 5,
+            favorite: true,
+            year: 1997,
+            image_url: 'https://image.tmdb.org/t/p/original/pdtzEreKvKAlqa2YEBaGwiA45V8.jpg'
+        },
+        {
+            title: 'The End of Evangelion',
+            category: 'Anime',
+            description: 'SEELE orders an all-out attack on NERV, aiming to destroy the Evas before Gendo can advance his own plans for the Human Instrumentality Project. Shinji is pushed to the limits of his sanity as he is forced to decide the fate of humanity.',
+            rating: 5,
+            favorite: true,
+            year: 1997,
+            image_url: 'https://image.tmdb.org/t/p/original/6Gp2IvHHfywid87zKQV7SNXSKpf.jpg'
+        },
+        {
+            title: 'Spirited Away',
+            category: 'Animation',
+            description: 'A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.',
+            rating: 5,
+            favorite: true,
+            year: 2001,
+            image_url: 'https://image.tmdb.org/t/p/original/jUo8cNmU400WtZiJss45HNXlQ2e.jpg'
+        },
+        {
+            title: 'Attack on Titan',
+            category: 'Anime',
+            description: 'When man-eating Titans first appeared 100 years ago, humans found safety behind massive walls that stopped the giants in their tracks. But the safety they have had for so long is threatened when a colossal Titan smashes through the barriers, causing a flood of the giants into what had been the humans’ safe zone.',
+            rating: 4,
+            favorite: false,
+            year: 2013,
+            image_url: 'https://image.tmdb.org/t/p/original/qHNhYyhkGLHEJtOg3QxpHPWdlde.jpg'
+        },
+        {
+            title: 'Backrooms',
+            category: 'Horror',
+            description: 'A strange doorway appears in the basement of a furniture showroom.',
+            rating: 4,
+            favorite: false,
+            year: 2026,
+            image_url: 'https://image.tmdb.org/t/p/original/bMqwE71zfqKFUkgfPowtNDIIkMG.jpg'
+        },
+        {
+            title: 'Perfect Blue',
+            category: 'Psychological',
+            description: 'Rising pop star Mima quits singing to pursue a career as an actress. After she takes up a role on a popular detective show, her handlers and collaborators begin turning up murdered. Harboring feelings of guilt and haunted by visions of her former self, Mima’s reality and fantasy meld into a frenzied paranoia.',
+            rating: 5,
+            favorite: true,
+            year: 1997,
+            image_url: 'https://image.tmdb.org/t/p/original/6ZVR349WpEYKkOcQ0uWkVrPEEO2.jpg'
+        }
+    ];
+
+    const insertFilm = db.prepare(`
+        INSERT INTO films
+        (title, category, description, rating, favorite, year, image_url)
+        VALUES
+        (@title, @category, @description, @rating, @favorite, @year, @image_url)
+    `);
+
+    const insertMany = db.transaction((films) => {
+        for (const film of films) {
+            insertFilm.run({
+                ...film,
+                favorite: film.favorite ? 1 : 0
+            });
+        }
+    });
+
+    insertMany(starterFilms);
+}
+
+// Convert SQLite favorite values (0 or 1) to JavaScript booleans
+function formatFilm(film) {
+    if (!film) return film;
+
+    return {
+        ...film,
+        favorite: Boolean(film.favorite)
+    };
+}
+
+// GET all films
 app.get('/api/films', (req, res) => {
-    res.json(films);
+    const films = db.prepare(
+        'SELECT * FROM films ORDER BY id'
+    ).all();
+
+    res.json(films.map(formatFilm));
 });
 
-app.put('/api/films/:id', (req, res) => {
-    const id = Number(req.params.id);
-
-    const film = films.find(item => item.id === id);
+// GET one film
+app.get('/api/films/:id', (req, res) => {
+    const film = db.prepare(
+        'SELECT * FROM films WHERE id = ?'
+    ).get(Number(req.params.id));
 
     if (!film) {
         return res.status(404).json({
@@ -89,48 +144,129 @@ app.put('/api/films/:id', (req, res) => {
         });
     }
 
-    Object.assign(film, req.body);
-
-    res.json(film);
+    res.json(formatFilm(film));
 });
 
+// POST a new film
 app.post('/api/films', (req, res) => {
-    const newFilm = {
-        id: films.length > 0 
-        ? Math.max(...films.map(film => film.id)) + 1
-        : 1,
-        title: req.body.title,
-        category: req.body.category,
-        description: req.body.description,
-        rating: req.body.rating,
-        favorite: req.body.favorite,
-        year: req.body.year,
-        image_url: req.body.image_url
-    };
+    const {
+        title,
+        category,
+        description = '',
+        rating = 0,
+        favorite = false,
+        year = null,
+        image_url = ''
+    } = req.body;
 
-    films.push(newFilm);
+    if (!title || !category) {
+        return res.status(400).json({
+            message: 'Title and category are required'
+        });
+    }
 
-    res.status(201).json(newFilm);
+    const result = db.prepare(`
+        INSERT INTO films
+        (title, category, description, rating, favorite, year, image_url)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).run(
+        title,
+        category,
+        description,
+        rating,
+        favorite ? 1 : 0,
+        year,
+        image_url
+    );
+
+    const newFilm = db.prepare(
+        'SELECT * FROM films WHERE id = ?'
+    ).get(result.lastInsertRowid);
+
+    res.status(201).json(formatFilm(newFilm));
 });
 
-app.delete('/api/films/:id', (req, res) => {
-    const id = parseInt(req.params.id);
-    const filmIndex = films.findIndex(film => film.id === id);
+// PUT: update a film
+app.put('/api/films/:id', (req, res) => {
+    const id = Number(req.params.id);
 
-    if (filmIndex === -1) {
+    const film = db.prepare(
+        'SELECT * FROM films WHERE id = ?'
+    ).get(id);
+
+    if (!film) {
         return res.status(404).json({
             message: 'Film not found'
         });
     }
 
-    const deletedFilm = films.splice(filmIndex, 1);
+    const allowedFields = [
+        'title',
+        'category',
+        'description',
+        'rating',
+        'favorite',
+        'year',
+        'image_url'
+    ];
+
+    const updates = {};
+
+    for (const field of allowedFields) {
+        if (Object.prototype.hasOwnProperty.call(req.body, field)) {
+            updates[field] = req.body[field];
+        }
+    }
+
+    if (Object.keys(updates).length > 0) {
+        const fields = Object.keys(updates);
+
+        const assignments = fields.map(
+            field => `${field} = @${field}`
+        );
+
+        const values = { ...updates, id };
+
+        if (Object.prototype.hasOwnProperty.call(updates, 'favorite')) {
+            values.favorite = updates.favorite ? 1 : 0;
+        }
+
+        db.prepare(`
+            UPDATE films
+            SET ${assignments.join(', ')}
+            WHERE id = @id
+        `).run(values);
+    }
+
+    const updatedFilm = db.prepare(
+        'SELECT * FROM films WHERE id = ?'
+    ).get(id);
+
+    res.json(formatFilm(updatedFilm));
+});
+
+// DELETE a film
+app.delete('/api/films/:id', (req, res) => {
+    const result = db.prepare(
+        'DELETE FROM films WHERE id = ?'
+    ).run(Number(req.params.id));
+
+    if (result.changes === 0) {
+        return res.status(404).json({
+            message: 'Film not found'
+        });
+    }
 
     res.json({
-        message: 'Film deleted successfully',
-        film: deletedFilm[0]
+        message: 'Film deleted successfully'
     });
 });
 
+// Test route
+app.get('/', (req, res) => {
+    res.send('Film Archive API is running with SQLite!');
+});
+
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+    console.log(`Server running at http://localhost:${PORT}`);
 });
