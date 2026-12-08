@@ -10,8 +10,7 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-const databasePath = process.env.DATABASE_PATH ||
-    path.join(__dirname, 'database', 'films.db');
+const databasePath = path.join(__dirname, 'database', 'films.db');
 
 fs.mkdirSync(path.dirname(databasePath), { recursive: true });
 
@@ -267,6 +266,6 @@ app.get('/', (req, res) => {
     res.send('Film Archive API is running with SQLite!');
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
 });
