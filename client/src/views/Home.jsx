@@ -24,6 +24,8 @@ export default function Home({
                 >
                     <option value="All">All</option>
                     <option value="Anime">Anime</option>
+                    <option value="Action">Action</option>
+                    <option value="Animation">Animation</option>
                     <option value="Horror">Horror</option>
                     <option value="Psychological">Psychological</option>
                     <option value="Comedy">Comedy</option>

@@ -67,6 +67,10 @@ export default function AddItem({ onAddItem }) {
                     <option value="Comedy">Comedy</option>
                     <option value="Drama">Drama</option>
                     <option value="Science Fiction">Science Fiction</option>
+                    <option value="Anime">Anime</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Psychological">Psychological</option>
+                    <option value="Animation">Animation</option>
                 </select>
 
                 <label htmlFor="description">Description</label>
