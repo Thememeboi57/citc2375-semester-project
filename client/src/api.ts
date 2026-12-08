@@ -14,13 +14,13 @@ export async function loadItems() {
     return await response.json();
 }
 
-export async function addFilm(film: Omit<ProjectItem, "id">): Promise<ProjectItem> {
+export async function addItem(item: Omit<ProjectItem, "id">): Promise<ProjectItem> {
     const response = await fetch(`${API_URL}/api/films`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify(film)
+        body: JSON.stringify(item)
     });
 
     if (!response.ok) {
